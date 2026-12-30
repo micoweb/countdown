@@ -1,0 +1,9 @@
+COUNTiNFiNiTY SEO deployment
+
+1. Replace the current deployed index.html with this index.html.
+2. Upload robots.txt and sitemap.xml to the site root (same level as index.html).
+3. Deploy the project to Vercel.
+4. In Google Search Console, add/verify https://countinfinityc.vercel.app/ and submit https://countinfinityc.vercel.app/sitemap.xml.
+5. Use URL Inspection in Search Console and request indexing for the homepage.
+
+Ranking note: these changes improve crawlability, relevance and sharing metadata; no one can guarantee a #1 Google position.

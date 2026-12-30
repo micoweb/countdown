@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en-LK">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#17124a">
+  <meta name="description" content="Watch the live New Year 2027 countdown in Sri Lanka. Count down the days, hours, minutes and seconds to midnight, enjoy fireworks, and celebrate the arrival of 2027 with COUNTiNFiNiTY.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow">
+  <link rel="canonical" href="https://countinfinityc.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_LK">
+  <meta property="og:site_name" content="COUNTiNFiNiTY">
+  <meta property="og:title" content="New Year 2027 Countdown | COUNTiNFiNiTY">
+  <meta property="og:description" content="Celebrate the arrival of 2027 with a live Sri Lanka New Year countdown, animated moments and fireworks.">
+  <meta property="og:url" content="https://countinfinityc.vercel.app/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="New Year 2027 Countdown | COUNTiNFiNiTY">
+  <meta name="twitter:description" content="A live New Year countdown for Sri Lanka. Watch every second until 2027 arrives.">
+  <title>New Year 2027 Countdown in Sri Lanka | COUNTiNFiNiTY</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "COUNTiNFiNiTY New Year Countdown",
+    "url": "https://countinfinityc.vercel.app/",
+    "description": "A live New Year 2027 countdown for Sri Lanka, showing the time remaining until midnight with animated celebration effects and customizable backgrounds.",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en-LK",
+    "isAccessibleForFree": true
+  }
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Barlow+Condensed:ital,wght@1,600;1,900&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      user-select: none;
+    }
+
+    body {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 12px calc(16px + env(safe-area-inset-bottom));
+      font-family: Fredoka, system-ui, sans-serif;
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+      background-size: contain;
+    }
+
+    #bg,
+    #sky {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none
+    }
+
+    #bg {
+      z-index: -2;
+      background: var(--b);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    #sky {
+      z-index: -1
+    }
+
+    [data-bg=aurora] {
+      --b: linear-gradient(135deg, #0b1340, #0f766e, #4c1d95, #0b1340)
+    }
+
+    [data-bg=sunset] {
+      --b: linear-gradient(135deg, #3b0764, #be185d, #ea580c, #7c2d12)
+    }
+
+    [data-bg=ocean] {
+      --b: linear-gradient(135deg, #031b34, #0369a1, #0891b2, #082f49)
+    }
+
+    [data-bg=galaxy] {
+      --b: radial-gradient(circle at 30% 30%, #6d28d9, transparent 45%), radial-gradient(circle at 70% 70%, #be185d88, transparent 45%), linear-gradient(#05030f, #140b2e)
+    }
+
+    [data-bg=candy] {
+      --b: linear-gradient(135deg, #db2777, #7c3aed, #2563eb, #0d9488)
+    }
+
+    [data-bg=photo] {
+      --b: linear-gradient(#0004, #0006), url(background.jpg), linear-gradient(#111827, #111827)
+    }
+
+    .glass {
+      background: linear-gradient(135deg, #ffffff3d, #ffffff0d 45%, #ffffff24);
+      backdrop-filter: blur(10px) saturate(180%);
+      -webkit-backdrop-filter: blur(10px) saturate(180%);
+      border: 1px solid #ffffff55;
+      box-shadow: inset 2px 2px 3px #ffffff88, inset -2px -2px 8px #ffffff2b, 0 18px 36px #0005
+    }
+
+    button {
+      font: inherit;
+      color: #fff;
+      cursor: pointer
+    }
+
+    :focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px
+    }
+
+    header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.3rem
+    }
+
+    header div {
+      display: flex;
+      gap: 8px
+    }
+
+    .pill {
+      border-radius: 30px;
+      padding: 9px 16px;
+      font-size: .95rem
+    }
+
+    h1 {
+      font-size: clamp(3rem, 13vw, 9rem);
+      line-height: .95;
+      text-shadow: 0 6px 30px #0007
+    }
+
+    p {
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      margin: 12px 0 28px;
+      text-shadow: 0 2px 8px #0008
+    }
+
+    .row {
+      display: flex;
+      justify-content: center;
+      gap: clamp(8px, 2vw, 22px)
+    }
+
+    .tile {
+      width: clamp(76px, 20vw, 190px);
+      padding: clamp(16px, 4vw, 40px) 0;
+      border-radius: 999px
+    }
+
+    .tile b {
+      display: block;
+      font-size: clamp(2.1rem, 8vw, 5.5rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums
+    }
+
+    .tile span {
+      font-size: clamp(.75rem, 2.2vw, 1.1rem)
+    }
+
+    .jump {
+      animation: jump .7s
+    }
+
+    @keyframes jump {
+      20% {
+        transform: scale(1.14, .86)
+      }
+
+      45% {
+        transform: translateY(-22px) scale(.9, 1.12)
+      }
+
+      70% {
+        transform: scale(1.08, .93)
+      }
+
+      85% {
+        transform: translateY(-5px)
+      }
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 40px;
+      max-width: 100%
+    }
+
+    nav button {
+      width: clamp(36px, 10vw, 48px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 2px solid #fff6;
+      background: var(--b) center/cover;
+      transition: transform .3s cubic-bezier(.3, 2, .4, 1)
+    }
+
+    nav button:hover {
+      transform: translateY(-6px) scale(1.12)
+    }
+
+    nav button[aria-pressed=true] {
+      border: 4px solid #fff;
+      transform: translateY(-6px)
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      .jump,
+      .pop,
+      #wish {
+        animation: none;
+        transition: none
+      }
+    }
+
+    .pop {
+      animation: pop 1.6s cubic-bezier(.2, 1.5, .4, 1) both, glow 2.4s 1.6s ease-in-out infinite alternate
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: scale(.2) translateY(80px)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @keyframes glow {
+      to {
+        transform: scale(1.05)
+      }
+    }
+
+    #wish {
+      min-height: 3.2em;
+      margin: 24px 0 0;
+      opacity: 0;
+      transition: opacity 1s
+    }
+
+    #wish.show {
+      opacity: 1
+    }
+
+    footer {
+      font-size: .8rem;
+      opacity: .75
+    }
+
+    nav {
+      position: fixed;
+      top: 72px;
+      right: 12px;
+      z-index: 5;
+      width: min(230px, calc(100% - 24px));
+      border-radius: 28px;
+      background-color: #0008
+    }
+
+    nav[hidden] {
+      display: none
+    }
+
+    #title,
+    #msg,
+    .tile {
+      transition: opacity 1.2s, transform 1.6s
+    }
+
+    .dust {
+      opacity: 0;
+      transform: translate(50px, -30px) scale(1.08);
+      pointer-events: none
+    }
+
+    #flash {
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9
+    }
+
+    #flash.go {
+      animation: flash 1.6s ease-out
+    }
+
+    @keyframes flash {
+
+      8%,
+      30% {
+        opacity: 1
+      }
+    }
+
+    .shake {
+      animation: shake .6s
+    }
+
+    @keyframes shake {
+
+      20%,
+      60% {
+        transform: translateX(-7px)
+      }
+
+      40%,
+      80% {
+        transform: translateX(7px)
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      #flash.go,
+      .shake {
+        animation: none
+      }
+    }
+
+    #hand {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      font-size: min(45vw, 220px);
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 8;
+      font-family: 'Barlow Condensed', Fredoka, system-ui, sans-serif;
+      color: #fff700;
+      border: 10px #8a4b00 solid;
+      font-weight: 1000;
+    }
+
+    #hand.go {
+      animation: hand 1s ease-in forwards
+    }
+
+    @keyframes hand {
+      0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(.3) rotate(-30deg)
+      }
+
+      30%,
+      70% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0)
+      }
+
+      85% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.25) rotate(15deg)
+      }
+
+      100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(1.6)
+      }
+    }
+
+    nav #try {
+      width: 100%;
+      aspect-ratio: auto;
+      border-radius: 20px;
+      padding: 8px;
+      background: #ffffff26
+    }
+
+    .row[hidden] {
+      display: none
+    }
+
+    nav {
+      transform-origin: top right;
+      animation: menu .6s
+    }
+
+    @keyframes menu {
+      0% {
+        opacity: 0;
+        transform: scale(.4)
+      }
+
+      45% {
+        opacity: 1;
+        transform: scale(1.08, .94)
+      }
+
+      65% {
+        transform: scale(.95, 1.05)
+      }
+
+      82% {
+        transform: scale(1.02, .99)
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      nav {
+        animation: none
+      }
+    }
+
+    #loader {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      background: #17124a;
+      transition: opacity .5s, visibility .5s;
+      animation: bye .5s 8s forwards
+    }
+
+    #loader.done {
+      opacity: 0;
+      visibility: hidden
+    }
+
+    #loader i {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      animation: dot .9s ease-in-out infinite
+    }
+
+    #loader i:nth-child(2) {
+      animation-delay: .15s
+    }
+
+    #loader i:nth-child(3) {
+      animation-delay: .3s
+    }
+
+    @keyframes dot {
+      40% {
+        transform: translateY(-22px)
+      }
+    }
+
+    @keyframes bye {
+      to {
+        opacity: 0;
+        visibility: hidden
+      }
+    }
+
+    .pill {
+      white-space: nowrap
+    }
+
+    @media(max-width:480px) {
+      header {
+        font-size: 1.05rem
+      }
+
+      header div {
+        gap: 5px
+      }
+
+      .pill {
+        padding: 7px 10px;
+        font-size: .82rem
+      }
+    }
+
+    .cine {
+      font-family: 'Barlow Condensed', Fredoka, system-ui, sans-serif;
+      font-style: italic;
+      font-weight: 600
+    }
+
+    body.cine::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 30%, #000d 100%)
+    }
+
+    body.cine::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      border-block: 4vh solid #000;
+      animation: bars .8s ease-out
+    }
+
+    @keyframes bars {
+      from {
+        border-block-width: 50vh
+      }
+    }
+
+    .cine header,
+    .cine footer {
+      position: relative;
+      top: 0;
+      margin-block: 3vh
+    }
+
+    .cine h1 {
+      text-transform: uppercase;
+      text-shadow: none;
+      filter: drop-shadow(0 6px 0 #0008) drop-shadow(0 0 20px #ffae0077)
+    }
+
+    .cine h1 small {
+      display: block;
+      font-size: .45em;
+      font-weight: 900;
+      letter-spacing: .12em;
+      animation: slide .8s cubic-bezier(.2, 1, .3, 1) both
+    }
+
+    .cine h1 strong {
+      display: block;
+      font-size: 2.1em;
+      line-height: .95;
+      font-weight: 900;
+      padding: 0 .14em;
+      color: transparent;
+      background: linear-gradient(105deg, transparent 42%, #fff 50%, transparent 58%) 150% 0/250% 100% no-repeat, linear-gradient(180deg, #fff 18%, #ffd34d 46%, #8a4b00 58%, #ffcf4a 75%, #fff3c4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: slam 1s .5s cubic-bezier(.15, .9, .25, 1) both, sweep 3s 1.6s ease-in-out infinite
+    }
+
+    @keyframes slide {
+      from {
+        opacity: 0;
+        transform: translateX(-60vw) skewX(-25deg)
+      }
+    }
+
+    @keyframes slam {
+      0% {
+        opacity: 0;
+        transform: scale(4)
+      }
+
+      60% {
+        opacity: 1;
+        transform: scale(.9)
+      }
+
+      80% {
+        transform: scale(1.06)
+      }
+    }
+
+    @keyframes sweep {
+
+      60%,
+      100% {
+        background-position: -50% 0, 0 0
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      body.cine::after,
+      .cine h1 small,
+      .cine h1 strong {
+        animation: none
+      }
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button,
+    a,
+    input,
+    select,
+    textarea {
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+
+    button:focus,
+    a:focus {
+      outline: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="loader" role="status" aria-label="Loading"><i></i><i></i><i></i></div>
+  <div id="bg" data-bg="aurora"></div>
+  <canvas id="sky"></canvas>
+  <header>
+    <span><strong style="color: #ffcf4a;">COUNT</strong>iNFiNiTY</span>
+    <div>
+      <button class="pill glass" id="sound" style="display: none;">Sound: off</button>
+      <button class="pill glass" id="full">SCREEN</button>
+      <button class="pill glass" id="gear" aria-label="Themes" aria-expanded="false">BACKGROUND</button>
+    </div>
+  </header>
+  <main>
+    <h1 id="title">New Year 2027 Countdown</h1>
+    <p id="msg">Sri Lanka's live countdown to 2027 — every second brings a new beginning. ✨</p>
+    <div class="row" id="row"></div>
+    <p id="wish"></p>
+  </main>
+  <nav class="glass" id="picker" aria-label="Choose a background" hidden></nav>
+  <div id="flash"></div>
+  <div id="hand" aria-hidden="true">2026</div>
+  <footer>Live New Year 2027 Countdown for Sri Lanka · made by <a href="https://infinityc.vercel.app/" style="text-decoration: none; color: #f2ff00;">iNFinityC</a></footer>
+  <script>
+    "use strict";
+    const $ = id => document.getElementById(id);
+    const target = location.hash === '#test' ? Date.now() + 12000 : Date.UTC(2026, 11, 31, 18, 30); // 2027-01-01 00:00 Sri Lanka
+    const KEY = 'countdown-bg';
+    let saved;
+    try { saved = localStorage.getItem(KEY) } catch (e) { }
+    const names = ['aurora', 'sunset', 'ocean', 'galaxy', 'candy', 'photo'];
+
+    // background images
+    const MY_IMAGES = [
+      'https://micoweb.github.io/countdown/background1.jpg',
+      'https://micoweb.github.io/countdown/background2.avif',
+      'https://micoweb.github.io/countdown/background3.jpeg',
+      'https://micoweb.github.io/countdown/background4.jpg',
+      'https://micoweb.github.io/countdown/background5.jpg'
+    ];
+
+    const BEFORE = [
+      "New Year is coming ✨",
+      "Something magical is coming... 🌟",
+      "Can you feel the excitement? 🔥",
+      "The countdown has begun! ⏳",
+      "Get ready for a fresh start! 🚀",
+      "A new chapter is waiting... 📖",
+      "Goodbye 2026! 👋",
+      "Memories of 2026 will last forever ❤️",
+      "It's almost time... 👀",
+      "The future is calling! 📞",
+      "Get your wishes ready! 🌠",
+      "Prepare for something amazing! 🎆",
+      "The world is about to celebrate! 🌍",
+      "Just a little more... ⏰",
+      "Are you ready for 2027? 😍",
+      "10... 9... 8... 🔥",
+      "Hold your breath! 😱",
+      "Here comes a brand new beginning! ✨",
+      "2027, We're coming for you! 🚀",
+      "LET THE MAGIC BEGIN! 🎇"
+    ];
+
+    const AFTER = [
+      "Happy New Year 2027! 🎉",
+      "A new year, a new beginning! ✨",
+      "New year, new dreams, new possibilities! 🚀",
+      "May all your dreams come true! ❤️",
+      "Your time to shine is now! 🔥",
+      "365 new chances await you! 🌟",
+      "Make 2027 unforgettable! 🥂",
+      "Leave the past, embrace the future! 💫",
+      "New memories start today! 🎊",
+      "Believe in yourself. Make it happen! 💪",
+      "Cheers to new adventures! 🥳",
+      "Welcome to 2027! 🚀",
+      "This is YOUR year! 👑",
+      "Dream big. Start fresh. Shine brighter! ✨",
+      "Let's make history in 2027! 🔥"
+    ];
+
+    function setBg(name) {
+      const img = name.startsWith('http');
+      $('bg').dataset.bg = img ? 'custom' : name;
+      $('bg').style.setProperty('--b', img ? imgCss(name) : '');
+      if (!img) $('bg').style.removeProperty('--b');
+      [...$('picker').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.bg === name));
+    }
+    const imgCss = u => `linear-gradient(#0004,#0006),url("${u}"),linear-gradient(#111827,#111827)`;
+    function addSwatch(n) {
+      const b = document.createElement('button');
+      b.dataset.bg = n; b.title = n; b.setAttribute('aria-label', n + ' background');
+      b.onclick = () => { setBg(n); try { localStorage.setItem(KEY, n) } catch (e) { } };
+      if (n.startsWith('http')) { b.style.setProperty('--b', imgCss(n)); b.setAttribute('aria-label', 'My image'); b.title = 'My image' }
+      $('picker').appendChild(b);
+      b.setAttribute('aria-pressed', saved === n);
+    }
+    names.forEach(addSwatch);
+    const tryBtn = document.createElement('button');
+    tryBtn.id = 'try'; tryBtn.textContent = '▶ Test';
+    tryBtn.onclick = () => { menu(false); preview() };
+    $('picker').appendChild(tryBtn);
+    setBg(names.includes(saved) || MY_IMAGES.includes(saved) ? saved : 'aurora');
+
+    const hideLoader = () => $('loader').classList.add('done');
+    const first = saved === 'photo' ? 'background.jpg' : MY_IMAGES.includes(saved) ? saved : null;
+    if (first) { const i = new Image(); i.onload = i.onerror = hideLoader; i.src = first; setTimeout(hideLoader, 6000) }
+    else setTimeout(hideLoader, 400);
+    MY_IMAGES.forEach(u => { const i = new Image(); i.onload = () => addSwatch(u); i.src = u });
+
+    function jump(el) { el.classList.remove('jump'); void el.offsetWidth; el.classList.add('jump') }
+    const tiles = ['Days', 'Hours', 'Minutes', 'Seconds'].map(u => {
+      const t = document.createElement('button');
+      t.className = 'tile glass'; t.innerHTML = '<b>00</b><span>' + u + '</span>'; t.setAttribute('aria-label', 'Countdown ' + u.toLowerCase());
+      t.onclick = () => jump(t); $('row').appendChild(t); return t;
+    });
+
+    function cinema(on) {
+      document.body.classList.toggle('cine', on);
+      $('title').innerHTML = on ? '<small>Happy New Year</small><strong>2027</strong>' : 'New Year 2027 Countdown';
+      $('msg').textContent = on ? 'A brand new chapter starts now.' : 'Counting down to midnight in Sri Lanka (UTC+05:30).';
+      $('row').hidden = on;
+    }
+    function preview() {
+      if (done || busy) return;
+      snap(() => {
+        cinema(true); flashNow();
+        setTimeout(() => { if (!done) cinema(false) }, 6000);
+      });
+    }
+    function menu(open) { $('picker').hidden = !open; $('gear').setAttribute('aria-expanded', open) }
+    $('gear').onclick = () => menu($('picker').hidden);
+    addEventListener('click', e => { if (!e.target.closest('#gear,#picker')) menu(false) });
+    addEventListener('keydown', e => { if (e.key === 'Escape') menu(false) });
+
+    let soundOn = false, ac;
+    function beep(f) {
+      if (!soundOn) return;
+      const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime;
+      o.frequency.value = f; g.gain.setValueAtTime(.12, n); g.gain.exponentialRampToValueAtTime(.001, n + .2);
+      o.connect(g).connect(ac.destination); o.start(); o.stop(n + .2);
+    }
+    $('sound').onclick = () => {
+      soundOn = !soundOn; $('sound').textContent = 'Sound: ' + (soundOn ? 'on' : 'off');
+      if (soundOn) { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); beep(660) }
+    };
+    $('full').onclick = () => {
+      const p = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+      p?.catch(() => { });
+    };
+
+    const c = $('sky'), x = c.getContext('2d');
+    let sparks = [];
+    function resize() { c.width = innerWidth; c.height = innerHeight }
+    addEventListener('resize', resize); resize();
+    const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const MAX = innerWidth < 600 ? 260 : 500;
+    let rockets = [];
+    function launch() {
+      if (document.hidden || calm || rockets.length > 5) return;
+      rockets.push({ x: c.width * (.1 + Math.random() * .8), y: c.height, ty: c.height * (.1 + Math.random() * .4), h: Math.random() * 360 });
+    }
+    function burst(r) {
+      const n = Math.min(60, MAX - sparks.length);
+      for (let i = 0; i < n; i++) { const a = i / n * 6.28, v = (i % 3 ? 4.5 : 2.5) + Math.random(); sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: 1, h: r.h }) }
+      beep(200 + Math.random() * 200);
+    }
+    let dust = [];
+    let busy = false;
+    function snap(done) {
+      if (busy) return;
+      if (calm) { flashNow(); done(); return }
+      busy = true;
+      replay($('hand'));
+      beep(300);
+      setTimeout(() => dissolve(done), 850);
+    }
+    function replay(el) { el.classList.remove('go', 'shake', 'jump'); void el.offsetWidth; el.classList.add(el.tagName === 'MAIN' ? 'shake' : 'go') }
+    function flashNow() { replay($('flash')) }
+    function dissolve(done) {
+      const els = [$('title'), $('msg'), ...tiles];
+      const each = innerWidth < 600 ? 70 : 130;
+      for (const el of els) {
+        const r = el.getBoundingClientRect();
+        for (let i = 0; i < each; i++) {
+          const px = Math.random();
+          dust.push({ x: r.left + px * r.width, y: r.top + Math.random() * r.height, vx: .5 + Math.random() * 2.5, vy: -Math.random() * 1.8, l: 1.3 + px * .5, s: 1 + Math.random() * 3, h: 30 + Math.random() * 25 });
+        }
+        el.classList.remove('jump'); el.classList.add('dust');
+      }
+      flashNow();
+      replay(document.querySelector('main'));
+      beep(90);
+      setTimeout(() => { els.forEach(el => el.classList.remove('dust')); busy = false; done() }, 1900);
+    }
+    let prev = 0;
+    function frame(t) {
+      const d = Math.min(3, (t - prev) / 16.7 || 1); prev = t;
+      x.clearRect(0, 0, c.width, c.height);
+      rockets = rockets.filter(r => {
+        r.y -= c.height / 70 * d;
+        x.fillStyle = `hsl(${r.h},100%,75%)`; x.fillRect(r.x - 1.5, r.y, 3, 14);
+        if (r.y > r.ty) return true;
+        burst(r); return false;
+      });
+      sparks = sparks.filter(p => (p.l -= .014 * d) > 0);
+      for (const p of sparks) {
+        p.x += p.vx * d; p.y += p.vy * d; p.vx *= .975; p.vy = p.vy * .975 + .05 * d;
+        x.globalAlpha = p.l; x.fillStyle = `hsl(${p.h},100%,70%)`; x.fillRect(p.x - 2, p.y - 2, 4, 4);
+      }
+      dust = dust.filter(p => (p.l -= .016 * d) > 0);
+      for (const p of dust) {
+        p.vx += .05 * d; p.x += p.vx * d; p.y += p.vy * d;
+        x.globalAlpha = Math.min(1, p.l); x.fillStyle = `hsl(${p.h},80%,75%)`; x.fillRect(p.x, p.y, p.s, p.s);
+      }
+      x.globalAlpha = 1;
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+    let last, done = false;
+    function tick() {
+      const s = Math.max(0, Math.ceil((target - Date.now()) / 1000));
+      if (s === last) return;
+      const live = last > 0;
+      last = s;
+      [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60].forEach((v, i) => {
+        const b = tiles[i].firstChild, txt = String(v).padStart(2, '0');
+        if (b.textContent !== txt) { b.textContent = txt; jump(tiles[i]) }
+      });
+      if (s && s <= 10) { beep(440 + (10 - s) * 60); if (s <= 5) launch() }
+      if (!s && !done) {
+        done = true;
+        const party = () => {
+          cinema(true);
+          for (let i = 0; i < 14; i++)setTimeout(launch, i * 220);
+          setInterval(() => { launch(); setTimeout(launch, 300) }, 1100);
+          say();
+        };
+        live ? snap(party) : party();
+      }
+    }
+    let w = 0, timer;
+    function say() {
+      const list = done ? AFTER : BEFORE, el = $('wish');
+      clearTimeout(timer); el.classList.remove('show');
+      timer = setTimeout(() => { el.textContent = list[w++ % list.length]; el.classList.add('show'); timer = setTimeout(say, done ? 3500 : 6000) }, 1000);
+    }
+    say();
+    tick(); setInterval(tick, 200);
+    setInterval(() => { if (!done) launch() }, 3500); 
+  </script>
+</body>
+
+</html>
